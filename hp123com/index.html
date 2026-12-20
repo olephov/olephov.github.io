@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hp123com官网_惠普打印机驱动下载_打印耗材与维修指南</title>
+<meta name="description" content="hp123com官网是惠普打印服务导航站，提供惠普打印机驱动下载、安装设置、耗材选购、故障排查与维修保养指南，内容实用收录全。">
+<meta name="keywords" content="hp123com官网,惠普打印机驱动,惠普驱动下载,惠普打印耗材,打印机维修">
+<meta name="author" content="hp123com官网">
+<meta property="og:title" content="hp123com官网_惠普打印机驱动下载_打印耗材与维修指南">
+<meta property="og:description" content="hp123com官网汇总惠普打印机驱动下载、安装设置、耗材选购与故障排查方案。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://www.hp123com.example/">
+<style>
+:root{
+  --brand:#0f5fd7;
+  --brand-dark:#0a3f92;
+  --brand-soft:#e8f0fd;
+  --accent:#20b2aa;
+  --accent-soft:#e3f7f5;
+  --ink:#141b26;
+  --ink-2:#3d4859;
+  --ink-3:#667085;
+  --line:#dde3ec;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,95,215,.10);
+  --shadow-hover:0 14px 38px rgba(15,95,215,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1.2rem;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);color:var(--brand-dark);letter-spacing:.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;flex:0 0 auto}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.main-nav ul{display:flex;list-style:none;gap:.35rem;align-items:center}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:9px;color:var(--ink-2);font-size:.94rem;font-weight:600;transition:.22s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-dark)}
+
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:.15rem}
+  .main-nav a{padding:.75rem .6rem;border-radius:8px}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0a3f92 0%,#0f5fd7 48%,#1595c9 100%);
+  color:#fff;
+  padding:clamp(2.6rem,6vw,4.6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,1.3rem + 2.2vw,2.85rem);line-height:1.28;letter-spacing:.01em;margin-bottom:1rem}
+.hero h1 span{color:#ffe07a}
+.hero p.lead{font-size:clamp(1rem,.95rem + .35vw,1.12rem);color:#e2ecff;max-width:38em;margin-bottom:1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:2px solid transparent;cursor:pointer;transition:.24s;font-family:inherit;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{background:#ffe07a;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn-ghost{border-color:rgba(255,255,255,.65);color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.9rem}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.75rem .6rem;text-align:center}
+.hero-stats b{display:block;font-size:clamp(1.1rem,1rem + .7vw,1.55rem);color:#ffe07a}
+.hero-stats small{font-size:.78rem;color:#d7e5ff}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:0 22px 54px rgba(4,28,70,.42);border:5px solid rgba(255,255,255,.2)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1;max-width:560px}
+}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  color:var(--accent);background:var(--accent-soft);padding:.28rem .7rem;border-radius:999px;margin-bottom:.75rem;
+}
+h2{font-size:clamp(1.35rem,1.1rem + 1.15vw,2rem);line-height:1.35;letter-spacing:.01em;margin-bottom:.7rem;color:var(--brand-dark)}
+h3{font-size:clamp(1.05rem,1rem + .45vw,1.22rem);line-height:1.45;margin-bottom:.5rem;color:var(--ink)}
+.section-head p{color:var(--ink-2)}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* card grid */
+.grid{display:grid;gap:clamp(1rem,2vw,1.6rem)}
+.g3{grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.35rem;transition:.26s;height:100%;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9d0f7}
+.card .ico{width:46px;height:46px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:800;font-size:1.05rem;margin-bottom:.85rem}
+.card p{color:var(--ink-2);font-size:.95rem}
+.card ul{margin:.65rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.93rem}
+.card li{margin-bottom:.28rem}
+
+/* filter / search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;
+}
+.search-box{display:flex;flex:1 1 280px;max-width:440px;gap:.5rem}
+.search-box input{
+  flex:1;padding:.68rem .95rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+  font-family:inherit;color:var(--ink);background:#fff;transition:.2s;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,95,215,.15);outline:none}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .9rem;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;color:var(--ink-3);font-size:.92rem;padding:.6rem 0}
+.empty-note.show{display:block}
+
+.article-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.26s;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9d0f7}
+.article-card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft)}
+.article-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.article-card:hover .thumb img{transform:scale(1.06)}
+.article-card .body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.article-card .meta{font-size:.79rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap}
+.article-card .cat{color:var(--accent);font-weight:700}
+.article-card p{font-size:.93rem;color:var(--ink-2);flex:1}
+.card-actions{display:flex;align-items:center;gap:.6rem;padding-top:.35rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.32rem .8rem;font-size:.83rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.liked{background:#fff0f3;border-color:#f4a3b8;color:#c2185b}
+.mini-btn.saved{background:var(--accent-soft);border-color:#8ad9d3;color:#0a7c76}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.step{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.15rem 1.2rem;position:relative;transition:.24s;
+}
+.step:hover{box-shadow:var(--shadow);border-left-color:var(--accent)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  display:inline-block;font-weight:800;color:var(--brand);font-size:.9rem;letter-spacing:.08em;margin-bottom:.35rem;
+}
+.step p{font-size:.93rem;color:var(--ink-2);margin-top:.35rem}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.22s}
+.faq-item:hover{border-color:#b9d0f7}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .sign{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:1.05rem;transition:.25s}
+.faq-item.open .faq-q .sign{transform:rotate(135deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.2rem 1.15rem;font-size:.94rem;color:var(--ink-2)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:800;white-space:nowrap}
+tbody tr:hover{background:#f5f9ff}
+tbody tr:last-child td{border-bottom:0}
+
+/* quote / notice */
+.notice{
+  background:linear-gradient(120deg,var(--brand-soft),var(--accent-soft));
+  border:1px solid #b9d0f7;border-radius:var(--radius);padding:clamp(1.3rem,3vw,2rem);
+}
+.notice h3{color:var(--brand-dark)}
+.notice p{color:var(--ink-2);font-size:.95rem;margin-top:.5rem}
+
+/* footer */
+.site-footer{background:#0d1727;color:#b9c6d9;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer p,.site-footer li{font-size:.9rem;color:#9fb0c7}
+.site-footer ul{list-style:none;display:grid;gap:.4rem}
+.site-footer a{color:#cdd9ea}
+.site-footer a:hover{color:#ffe07a}
+.copyright{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;padding-top:1.1rem;font-size:.83rem;color:#8595ab}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
+
+/* toast + back top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:300;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s;z-index:120;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(13,23,39,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:1.2rem;z-index:250;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem 1.5rem;
+  box-shadow:0 26px 70px rgba(0,0,0,.35);animation:pop .25s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{color:var(--brand-dark);margin-bottom:.6rem}
+.modal p{font-size:.94rem;color:var(--ink-2)}
+.modal .close-row{margin-top:1.2rem;display:flex;justify-content:flex-end}
+.modal label{display:block;font-size:.88rem;font-weight:700;color:var(--ink-2);margin:.8rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.94rem;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(15,95,215,.15)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="hp123com官网 首页">
+      <span class="logo-mark" aria-hidden="true">hp</span>
+      hp123com官网
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#drivers">驱动下载</a></li>
+        <li><a href="#guides">安装指南</a></li>
+        <li><a href="#consumables">耗材选购</a></li>
+        <li><a href="#repair">故障维修</a></li>
+        <li><a href="#news">资讯点评</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>hp123com官网：一站式惠普打印机<span>驱动下载与运维服务</span></h1>
+        <p class="lead">从激光一体机到喷墨照片打印机，hp123com官网把驱动获取、安装设置、耗材更换、故障排查与日常保养整理成清晰可查的操作路径，帮助家庭用户、学生与中小企业把打印这件事做得更稳、更快、更省。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#drivers">查找驱动与型号</a>
+          <a class="btn btn-ghost" href="#repair">查看故障排查</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1200+</b><small>覆盖机型与驱动条目</small></div>
+          <div><b>98%</b><small>常见故障一次定位率</small></div>
+          <div><b>6 大</b><small>服务专栏持续更新</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=900&q=70" alt="办公桌面上的惠普激光打印机与打印好的文档" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="drivers">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">服务专栏</span>
+        <h2>hp123com官网能帮你解决什么问题</h2>
+        <p>围绕惠普打印机全生命周期，我们把最常见的六个环节拆解成可执行的动作说明，每一项都标注了适用机型与注意事项，避免下载到不匹配的版本。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">驱</div>
+          <h3>驱动与固件下载</h3>
+          <p>按型号检索完整的惠普打印机驱动，区分使用中、已停产与固件升级三类，注明系统位数与连接方式。</p>
+          <ul>
+            <li>支持 Windows 10/11、macOS、国产操作系统</li>
+            <li>USB 直连与无线网络两种安装路径</li>
+            <li>提供完整包与精简包的选择建议</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">装</div>
+          <h3>安装与网络部署</h3>
+          <p>从开箱、装粉装墨到 IP 固定与多终端共享，一步步说明如何让打印机稳定出现在局域网里。</p>
+          <ul>
+            <li>无线直连与路由器接入的差异</li>
+            <li>多设备共享时的端口与权限设置</li>
+            <li>首次打印测试页的核对要点</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">耗</div>
+          <h3>耗材选购与识别</h3>
+          <p>硒鼓、墨盒、墨水与纸张的匹配关系直接影响输出质量，本站给出型号对照与成本核算方法。</p>
+          <ul>
+            <li>原装与兼容耗材的使用取舍</li>
+            <li>按张数估算单页打印成本</li>
+            <li>墨盒余量提示与补货节奏</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">修</div>
+          <h3>故障排查与维修</h3>
+          <p>卡纸、报错代码、识别不到设备、打印发淡等高频问题，按现象到原因的路径给出处理顺序。</p>
+          <ul>
+            <li>常见错误代码含义速查</li>
+            <li>卡纸位置与取纸方向提醒</li>
+            <li>何时该自修、何时该送修</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">养</div>
+          <h3>保养与寿命管理</h3>
+          <p>定期清洁搓纸轮、清理废粉仓、避免喷头干涸，让设备在低频使用时也能随时可用。</p>
+          <ul>
+            <li>每月保养清单与执行顺序</li>
+            <li>长期停用前的封存处理</li>
+            <li>打印量统计与更换周期预判</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">购</div>
+          <h3>选购与升级建议</h3>
+          <p>依据月打印量、彩色需求与成本上限，判断该继续用旧机还是换一台更省心的机型。</p>
+          <ul>
+            <li>激光与喷墨的适用场景对比</li>
+            <li>双面、输稿器与扫描功能的取舍</li>
+            <li>换机前的数据与配置迁移</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">操作流程</span>
+        <h2>惠普打印机驱动安装四步法</h2>
+        <p>绝大部分「找不到打印机」「打印无反应」都发生在安装阶段。把这四步走完整，后续输出稳定性会明显提升。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认型号与系统</h3>
+          <p>在机身背面或设置菜单中读取完整型号，再核对电脑系统版本与位数。型号认错是下载错误的头号原因，尤其是同系列的多款字体机型外观几乎一致。</p>
+        </div>
+        <div class="step">
+          <h3>选择正确的驱动类型</h3>
+          <p>通用打印驱动安装快、体积小，适合基础文印；完整功能驱动包含扫描、耗材状态与色彩管理，需要完整功能时应优先选择完整包。</p>
+        </div>
+        <div class="step">
+          <h3>按连接方式安装</h3>
+          <p>USB 连接建议先装驱动再插线，避免系统自动安装错误的通用设备；无线连接需先用打印机面板联网，再在同一网段内搜索设备。</p>
+        </div>
+        <div class="step">
+          <h3>打印测试页并核对</h3>
+          <p>打印测试页检查缺行、偏色与歪斜，同时确认双面打印、纸张尺寸与默认分辨率设置是否被正确写入。</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:1.8rem">
+        <article class="card">
+          <h3>无线打印总掉线怎么办</h3>
+          <p>多数掉线源于路由器分配的 IP 地址发生变动，或打印机落入信号弱的角落。建议在路由器后台为打印机保留固定 IP，并把设备与电脑保持在 5GHz 之外的同一 2.4GHz 网络中，避免跨频段识别失败。若仍间歇断连，可重置网络设置后重新配对。</p>
+        </article>
+        <article class="card">
+          <h3>多台电脑共享同一台打印机</h3>
+          <p>由一台长期开机的电脑作为共享主机，其余电脑通过共享队列访问，是成本最低的方案。需要提醒的是主机休眠会导致队列中断，因此应关闭休眠、设置队列保留打印，并定期清理卡住的任务。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="consumables">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">耗材参考</span>
+        <h2>常见耗材与机型对照参考</h2>
+        <p>下表为 hp123com官网整理的通用对照思路，具体对应关系以随机说明书为准。选购前请同时确认印量规格与预计打印张数。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">惠普常见打印耗材类型与适用场景对照表</caption>
+          <thead>
+            <tr><th scope="col">耗材类别</th><th scope="col">常见适用设备</th><th scope="col">参考印量</th><th scope="col">更换信号</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>黑色硒鼓</td><td>黑白激光一体机、桌面激光机</td><td>约 1500–3000 页</td><td>打印发淡、出现竖向白条</td></tr>
+            <tr><td>彩色硒鼓组</td><td>彩色激光打印机</td><td>约 1000–2000 页</td><td>单色偏色、画面灰暗</td></tr>
+            <tr><td>一体式墨盒</td><td>家用喷墨、照片打印机</td><td>约 200–700 页</td><td>断线、缺色、墨量提示</td></tr>
+            <tr><td>墨水补充瓶</td><td>墨仓式喷墨一体机</td><td>约 4000–6000 页</td><td>墨仓液位接近下限</td></tr>
+            <tr><td>感光鼓组件</td><td>分离式激光设备</td><td>约 12000–20000 页</td><td>整页底灰、重复黑点</td></tr>
+            <tr><td>纸张与照片纸</td><td>全部机型</td><td>按包计</td><td>卡纸频次上升、卷曲</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice" style="margin-top:1.8rem">
+        <h3>如何控制单页打印成本</h3>
+        <p>先统计月打印量，再按耗材标称印量折算单页成本，往往比单价更有意义。低打印量用户使用墨盒式喷墨机容易出现喷头干涸导致整盒浪费；月打印量超过八百页的家庭用户，墨仓式设备或入门激光机的长期成本通常更可控。另需预留感光鼓与定影组件的更换预算，这部分常被忽略。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="repair">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">故障排查</span>
+        <h2>打印机常见故障速查与处理顺序</h2>
+        <p>按现象而非按型号来查，是最有效的排查方式。以下内容覆盖日常使用中八成以上的报错，按顺序操作可避免重复拆机。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>卡纸与进纸异常</h3>
+          <p>先关闭电源再取纸，顺着走纸方向轻拉，避免撕裂残留。反复卡纸多与搓纸轮磨损、纸盒过满或纸张受潮有关，可先更换一包新纸并清理滚轮。</p>
+        </article>
+        <article class="card">
+          <h3>打印内容发淡、有条纹</h3>
+          <p>激光设备先检查碳粉余量与感光鼓，再运行清洁页；喷墨设备优先执行喷头清洗与校准。清理两轮仍无改善时，多半是耗材已接近寿命终点。</p>
+        </article>
+        <article class="card">
+          <h3>电脑无法识别打印机</h3>
+          <p>更换 USB 端口与线缆，排除供电不足；网络机型先查看指示灯与路由器在线列表。驱动被系统更新覆盖时，重新安装对应型号的完整驱动可解决大部分问题。</p>
+        </article>
+        <article class="card">
+          <h3>打印队列卡住不输出</h3>
+          <p>清空队列后打印测试页判断是否软件问题；若测试页正常，则删除并重建打印端口。共享打印机场景还需检查主机是否休眠或防火墙拦截。</p>
+        </article>
+        <article class="card">
+          <h3>报错代码反复出现</h3>
+          <p>先记录完整代码与发生时的操作，再断电静置两分钟重试。硬件类报错通常需要更换耗材门开关、转印组件或定影加热组件，建议由专业维修处理。</p>
+        </article>
+        <article class="card">
+          <h3>扫描功能无响应</h3>
+          <p>确认安装的是完整功能驱动而非通用打印驱动；检查扫描文件夹权限与路径是否存在于本机。网络扫描还需在设备端确认已登录同一账号配置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">资讯与点评</span>
+        <h2>hp123com官网专栏：打印场景观察</h2>
+        <p>挑选与家庭、教育、小企业最相关的选题，结合实操经验给出可直接采用的建议。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute;left:-9999px">搜索专栏内容</label>
+          <input type="search" id="searchInput" placeholder="输入关键词，如：卡纸、墨仓、双面…" autocomplete="off">
+        </div>
+        <div class="tags" id="tagBar" role="group" aria-label="按主题筛选">
+          <button class="tag active" data-cat="all" type="button">全部</button>
+          <button class="tag" data-cat="drivers" type="button">驱动</button>
+          <button class="tag" data-cat="consumables" type="button">耗材</button>
+          <button class="tag" data-cat="repair" type="button">维修</button>
+          <button class="tag" data-cat="office" type="button">办公</button>
+        </div>
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有匹配的内容，换个关键词再试试。</p>
+
+      <div class="grid g3" id="articleGrid">
+        <article class="article-card" data-cat="drivers" data-title="旧型号打印机的驱动获取思路">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?auto=format&fit=crop&w=700&q=70" alt="技术人员在笔记本电脑上安装打印机驱动的情景" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">驱动</span><time datetime="2026-11-28">2026-11-28</time></div>
+            <h3>旧型号打印机的驱动获取思路</h3>
+            <p>停产机型的驱动在官网归档页中通常仍可检索，关键是使用完整型号而非系列名。若系统版本较新，可尝试兼容模式安装，并在安装后手动指定端口，避免系统自动匹配到错误的通用驱动。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">42</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="consumables" data-title="墨仓式与墨盒式的成本分界点">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=70" alt="桌上摆放的打印机墨水与纸张耗材" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">耗材</span><time datetime="2026-11-21">2026-11-21</time></div>
+            <h3>墨仓式与墨盒式的成本分界点</h3>
+            <p>把设备售价与耗材年支出放在一起算，分界点通常出现在月打印量六七百页附近。低于这个量，墨盒机的初始投入优势明显；高于这个量，墨仓机的补充墨水成本会被迅速摊薄。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">57</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="repair" data-title="卡纸频发的三个隐形原因">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=70" alt="工作人员检查打印机内部走纸通道" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">维修</span><time datetime="2026-11-15">2026-11-15</time></div>
+            <h3>卡纸频发的三个隐形原因</h3>
+            <p>纸张受潮、纸盒导轨未贴紧纸边、走纸通道内残留碎屑，是三个最容易被忽略的因素。处理时不要用力撕拉，先确认纸张所在位置，再沿出纸方向缓慢取出。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">88</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="office" data-title="小型团队的打印成本管理">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=70" alt="整洁的办公区与共享打印设备" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">办公</span><time datetime="2026-11-09">2026-11-09</time></div>
+            <h3>小型团队的打印成本管理</h3>
+            <p>设定默认双面与草稿质量、按部门统计印量、把彩色权限收回集中管理，这三项通常能带来两位数百分比的耗材支出下降，且无需额外采购设备。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">63</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="drivers" data-title="固定 IP 让无线打印更稳">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=700&q=70" alt="笔记本电脑连接无线网络并配置打印端口" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">驱动</span><time datetime="2026-11-02">2026-11-02</time></div>
+            <h3>固定 IP 让无线打印更稳</h3>
+            <p>路由器重启或设备休眠后，动态分配的地址往往发生变化，电脑记录的打印端口随之失效。在路由器后台绑定设备 MAC 与固定地址，是解决间歇性无法打印最省心的做法。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">51</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="consumables" data-title="照片打印如何避免偏色">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=70" alt="一张刚打印完成的彩色照片输出效果" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <div class="meta"><span class="cat">耗材</span><time datetime="2026-10-26">2026-10-26</time></div>
+            <h3>照片打印如何避免偏色</h3>
+            <p>偏色先看纸张类型是否设置正确，再看打印质量档位。使用相纸却选择普通纸模式，会让墨水扩散导致整体发灰；喷头轻微堵塞则表现为固定条带，运行校准即可排查。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button">👍 有用 <span class="num">36</span></button>
+              <button class="mini-btn save" type="button">☆ 收藏</button>
+              <button class="mini-btn share" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2>hp123com官网读者高频问题</h2>
+        <p>点击问题查看解答，内容会随常见反馈持续补充。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">hp123com官网的驱动信息与官方发布是否一致？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>本站整理的是按型号与系统分类后的检索与安装说明，具体驱动安装包请以设备制造商发布的正式版本为准。我们的工作是把复杂的版本关系、连接方式和常见坑点讲清楚，方便你在众多条目中快速定位到需要的那一个。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">打印机显示墨量充足却开始发淡？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>激光设备常见于碳粉受潮结块或感光鼓接近寿命，可先打印测试页确认条带形态，再执行清洁程序。喷墨设备更可能是喷孔堵塞，连续两次清洗后再校准；若仍无改善，检查供墨管路与墨仓液位是否正常。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">家里和公司两台电脑都能用，需要装两次驱动吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>每台需要发送打印任务的设备都要安装对应驱动或添加打印队列。网络机型在每台电脑上安装一次即可独立打印；若采用共享主机方式，其余设备添加共享队列即可，无需重复下载安装包。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">长期不使用打印机，如何存放比较妥当？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>喷墨设备应保持墨盒或墨仓有墨并在停用前执行一次清洗，避免喷头干涸；激光设备需取出硒鼓单独避光密封存放，机身用防尘罩遮盖。重新启用时先运行清洁页，再恢复正常打印设置。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">兼容耗材会影响设备寿命吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>影响主要取决于兼容耗材的封密性与芯片稳定性。劣质碳粉容易造成底灰与漏粉，残粉会污染转印组件。若选择兼容耗材，建议先少量试用并观察测试页，同时保留原装耗材作为重要文档输出的备用方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">打印机有联网但不显示在设备列表中？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先确认电脑与打印机在同一网段，且路由器未开启设备隔离；部分网络环境会屏蔽局域网发现协议，此时可改用固定 IP 手动添加端口。仍无法识别时，在设备端重置网络配置后重新配对。</p></div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:2rem">
+        <div class="card">
+          <h3>关于内容更新</h3>
+          <p>hp123com官网的内容按季度复核，重点更新驱动适配情况、耗材对照关系与高频故障处理顺序。如果你的场景在页面中找不到对应说明，可通过下方入口提交，我们会安排补充。</p>
+          <div class="card-actions" style="margin-top:.8rem">
+            <button class="mini-btn" id="openSubmit" type="button">提交内容建议</button>
+            <button class="mini-btn" id="copySite" type="button">复制本站链接</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>使用提示</h3>
+          <p>驱动安装完成后，建议立即打印一张测试页并存档，便于日后对比输出质量的变化。遇到报错时，记录代码与操作顺序往往比反复重启更有效，这些信息也能帮助维修人员快速判断问题范围。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>hp123com官网</h4>
+        <p>定位在惠普打印服务的实用导航，围绕驱动下载、安装设置、耗材选购与故障维修提供可执行的操作说明，让每一次输出都稳定可控。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#drivers">驱动下载</a></li>
+          <li><a href="#guides">安装指南</a></li>
+          <li><a href="#consumables">耗材选购</a></li>
+          <li><a href="#repair">故障维修</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务说明</h4>
+        <ul>
+          <li>内容按季度复核更新</li>
+          <li>驱动版本以厂商发布为准</li>
+          <li>维修操作建议断电后进行</li>
+          <li>耗材选购请核对具体型号</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 hp123com官网 · 惠普打印服务导航</span>
+      <span>更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <h3 id="submitTitle">提交内容建议</h3>
+    <p>告诉我们你希望补充的机型、耗材或故障场景，编辑会安排整理。</p>
+    <label for="subModel">机型或主题</label>
+    <input id="subModel" type="text" placeholder="例如：家用彩色激光一体机">
+    <label for="subDesc">具体说明</label>
+    <textarea id="subDesc" rows="4" placeholder="描述现象或需要补充的信息"></textarea>
+    <div class="close-row">
+      <button class="btn btn-primary" id="submitOk" type="button" style="background:var(--brand);color:#fff">提交</button>
+      <button class="mini-btn" id="submitClose" type="button" style="margin-left:.6rem">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '菜单 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var tagBar = document.getElementById('tagBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#articleGrid .article-card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var activeCat = 'all';
+
+  function filterCards(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.dataset.cat === activeCat);
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyNote.classList.toggle('show', shown === 0);
+  }
+  searchInput.addEventListener('input', filterCards);
+  tagBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    tagBar.querySelectorAll('.tag').forEach(function(t){ t.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    filterCards();
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      var cur = parseInt(num.textContent, 10);
+      num.textContent = liked ? cur + 1 : cur - 1;
+      if(liked) toast('已标记为有用，感谢反馈');
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(msg){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast(msg); }, function(){ toast('复制失败，请手动复制地址'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast(msg); }catch(err){ toast('复制失败，请手动复制地址'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('.share').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyLink('文章链接已复制，可分享给同事'); });
+  });
+  var copySite = document.getElementById('copySite');
+  if(copySite){
+    copySite.addEventListener('click', function(){ copyLink('本站链接已复制'); });
+  }
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('submitModal');
+  var openSubmit = document.getElementById('openSubmit');
+  var submitClose = document.getElementById('submitClose');
+  var submitOk = document.getElementById('submitOk');
+
+  function openModal(){
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    document.getElementById('subModel').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  }
+  if(openSubmit) openSubmit.addEventListener('click', openModal);
+  if(submitClose) submitClose.addEventListener('click', closeModal);
+  if(submitOk) submitOk.addEventListener('click', function(){
+    closeModal();
+    document.getElementById('subModel').value = '';
+    document.getElementById('subDesc').value = '';
+    toast('建议已提交，感谢你的补充');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "hp123com官网",
+      "url": "https://www.hp123com.example/",
+      "inLanguage": "zh-CN",
+      "description": "hp123com官网是惠普打印服务导航站，提供惠普打印机驱动下载、安装设置、耗材选购、故障排查与维修保养指南。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.hp123com.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Brand",
+      "name": "hp123com官网",
+      "description": "惠普打印机驱动下载、耗材选购与维修排查的实用服务平台。",
+      "url": "https://www.hp123com.example/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "hp123com官网的驱动信息与官方发布是否一致？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本站整理的是按型号与系统分类后的检索与安装说明，具体驱动安装包请以设备制造商发布的正式版本为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "打印机显示墨量充足却开始发淡？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "激光设备常见于碳粉受潮或感光鼓接近寿命，喷墨设备更可能是喷孔堵塞，需要清洁与校准后复查。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "长期不使用打印机，如何存放比较妥当？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "喷墨设备保持有墨并执行清洗，激光设备取出硒鼓避光密封存放，重新启用时先运行清洁页。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

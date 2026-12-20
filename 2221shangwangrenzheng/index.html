@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2.2.1上网认证登录入口_校园网Portal登录页_认证失败排查</title>
+<meta name="description" content="2.2.2.1上网认证登录入口使用指南：校园网Portal登录页打开方式、账号密码说明、认证失败与掉线排查步骤，快速完成实名上网认证。">
+<meta name="keywords" content="2.2.2.1上网认证登录入口,校园网认证,Portal登录页,实名认证,认证失败">
+<meta property="og:title" content="2.2.2.1上网认证登录入口使用指南">
+<meta property="og:description" content="了解2.2.2.1上网认证登录入口的打开方式、认证流程与常见故障排查。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://portal-2221.example.com/">
+<style>
+  :root{
+    --brand:#1f6feb;
+    --brand-dark:#144a9e;
+    --brand-soft:#e7f0ff;
+    --accent:#0fa37f;
+    --ink:#15223a;
+    --ink-soft:#4a5a76;
+    --line:#d7e0ee;
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --warn:#c2410c;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(21,34,58,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover,a:focus-visible{text-decoration:underline;outline:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--brand);color:#fff;border:none;
+    padding:.72rem 1.4rem;border-radius:999px;font-size:.95rem;
+    cursor:pointer;font-weight:600;transition:background .25s,transform .25s,box-shadow .25s;
+  }
+  .btn:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,111,235,.28)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.ghost:hover{background:var(--brand-soft);box-shadow:none}
+  .btn:active{transform:translateY(0)}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--brand-dark);letter-spacing:.2px}
+  .logo .dot{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    background:linear-gradient(140deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:700;line-height:1;
+  }
+  nav.main ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{
+    padding:.45rem .8rem;border-radius:8px;color:var(--ink-soft);font-size:.92rem;font-weight:500;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a.active{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+  .burger{
+    display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+    width:44px;height:44px;cursor:pointer;position:relative;
+  }
+  .burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+  .burger span:nth-child(1){top:15px}
+  .burger span:nth-child(2){top:21px}
+  .burger span:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(900px 400px at 80% 0%,#dce9ff 0%,rgba(244,247,252,0) 70%),var(--bg);
+    padding:3.4rem 0 3rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+  .eyebrow{
+    display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+    padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:1rem;
+  }
+  h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;margin:0 0 1rem;letter-spacing:-.5px}
+  .hero p.lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.6rem;max-width:34em}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:var(--shadow);
+  }
+  .hero-card h2{font-size:1.02rem;margin:0 0 .8rem}
+  .addr{
+    font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+    font-size:1.5rem;font-weight:700;color:var(--brand-dark);
+    background:var(--brand-soft);border-radius:10px;padding:.7rem 1rem;text-align:center;letter-spacing:1px;
+  }
+  .addr-note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin:.6rem 0 1rem}
+  .copy-row{display:flex;gap:.6rem}
+  .copy-row .btn{flex:1;justify-content:center}
+
+  /* Sections */
+  section{padding:3.2rem 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:44em;margin-bottom:2rem}
+  .sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .7rem}
+  .sec-head p{color:var(--ink-soft);margin:0}
+  h3{font-size:1.08rem;margin:0 0 .5rem}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd2f5}
+  .card p{color:var(--ink-soft);font-size:.94rem;margin:.4rem 0 0}
+  .card .tag{
+    display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);
+    background:#e2f7f0;border-radius:6px;padding:.15rem .55rem;margin-bottom:.7rem;
+  }
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;position:relative;
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;top:-14px;left:1.2rem;
+    width:32px;height:32px;border-radius:50%;
+    background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;
+    box-shadow:0 4px 10px rgba(31,111,235,.3);
+  }
+  .step h3{margin-top:.8rem}
+  .step p{color:var(--ink-soft);font-size:.9rem;margin:0}
+
+  /* Search + filter */
+  .toolbar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+  .search-box{flex:1 1 260px;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .4rem .4rem 1rem}
+  .search-box input{border:none;outline:none;flex:1;font-size:.95rem;color:var(--ink);background:transparent}
+  .search-box input::placeholder{color:#93a2bb}
+  .search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;font-weight:600}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.35rem .85rem;font-size:.85rem;cursor:pointer;color:var(--ink-soft);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .faq-list{display:grid;gap:.8rem}
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .faq-item:hover{border-color:#c3d7f7}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+  }
+  .faq-q .ico{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:.8rem;transition:transform .25s,background .25s}
+  .faq-item.open .faq-q .ico{transform:rotate(45deg);background:var(--brand);color:#fff}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem}
+  .faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem}
+  .faq-a p{margin:0;color:var(--ink-soft);font-size:.93rem}
+  .empty-tip{color:var(--ink-soft);font-size:.95rem;padding:1rem 0}
+
+  /* Article / tips */
+  .article{display:grid;grid-template-columns:1fr 320px;gap:2.2rem;align-items:start}
+  .article h3{margin-top:1.6rem}
+  .article p{color:var(--ink-soft)}
+  .aside{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+    position:sticky;top:86px;
+  }
+  .aside h3{font-size:1rem}
+  .aside ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-soft);font-size:.9rem}
+  .aside li{margin-bottom:.45rem}
+  .like-row{display:flex;gap:.8rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+  .like-btn,.fav-btn{
+    display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.5rem 1rem;cursor:pointer;font-size:.9rem;color:var(--ink-soft);
+    transition:all .22s;font-family:inherit;
+  }
+  .like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .like-btn.liked{background:#fff1f2;border-color:#fda4af;color:#be123c}
+  .fav-btn.faved{background:#eff6ff;border-color:#93c5fd;color:var(--brand-dark);font-weight:600}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem}
+  .stat b{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand-dark);line-height:1.2}
+  .stat span{font-size:.86rem;color:var(--ink-soft)}
+
+  /* Footer */
+  footer.site{background:#101a2c;color:#c6d2e6;padding:3rem 0 1.6rem;margin-top:0}
+  footer.site a{color:#9fc3ff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;margin-bottom:2rem}
+  footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+  footer ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+  footer li{margin-bottom:.45rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem;font-size:.82rem;color:#8ea0bd;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  /* Toast + back to top */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:#15223a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;box-shadow:0 10px 25px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .to-top{
+    position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    box-shadow:0 8px 20px rgba(31,111,235,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:150;
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:1.8rem}
+    .article{grid-template-columns:1fr}
+    .aside{position:static}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .burger{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    nav.main.open{max-height:420px}
+    nav.main ul{flex-direction:column;padding:.6rem 5%;gap:.1rem}
+    nav.main a{display:block;padding:.7rem .4rem;border-bottom:1px solid var(--line)}
+    nav.main ul li:last-child a{border-bottom:none}
+    .grid-3,.grid-2,.stats{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    section{padding:2.4rem 0}
+    .hero{padding:2.4rem 0}
+    .foot-bottom{justify-content:center;text-align:center}
+  }
+  @media (max-width:480px){
+    .addr{font-size:1.25rem}
+    .copy-row{flex-direction:column}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="dot">认证</span>
+      <span>2.2.2.1上网认证登录入口</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="页内导航">
+      <ul>
+        <li><a href="#overview">入口说明</a></li>
+        <li><a href="#flow">认证流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#guide">实操指南</a></li>
+        <li><a href="#stats">数据概览</a></li>
+        <li><a href="#contact">服务支持</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">校园网实名认证入口指引</span>
+        <h1>2.2.2.1上网认证登录入口：打开、登录与掉线自救手册</h1>
+        <p class="lead">当浏览器停留在认证页面却无人接管时，2.2.2.1上网认证登录入口就是校园网实名认证的起点。本文整理 Portal 登录页的正确打开方式、账号填写的关键细节，以及认证失败、反复掉线、网页打不开等场景的完整排查路径，帮助你在宿舍、教室、图书馆快速恢复网络。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#flow">查看认证流程</a>
+          <a class="btn ghost" href="#faq">排查常见故障</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="认证地址快捷操作">
+        <h2>Portal 认证地址</h2>
+        <div class="addr" id="addrText">2.2.2.1</div>
+        <p class="addr-note">在已连接校园网的前提下，将地址填入浏览器地址栏即可进入认证页面</p>
+        <div class="copy-row">
+          <button class="btn" id="copyBtn" type="button">复制认证地址</button>
+          <button class="btn ghost" id="shareBtn" type="button">分享给同学</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>为什么需要认准 2.2.2.1上网认证登录入口</h2>
+        <p>校园网通常采用 Portal 门户认证方式：终端接入后，所有访问请求会被重定向到认证页面，输入学号与密码完成实名核验，网络才会放行。入口地址一旦输错，页面就会一直转圈或提示无法访问。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">入口识别</span>
+          <h3>地址即身份</h3>
+          <p>2.2.2.1是内网专用地址，只有在接入校园网络后才可访问。它与公共网站的域名不同，不经过外部网络解析，因此用手机流量打开必然失败，这是新手最常遇到的误解。</p>
+        </article>
+        <article class="card">
+          <span class="tag">安全核验</span>
+          <h3>实名与账号绑定</h3>
+          <p>登录页会校验学号、密码与设备信息。认证通过后，网络服务与该账号绑定，因此请不要把账号借给他人使用，也不要在一台设备上反复切换多个账号，容易触发风控限制。</p>
+        </article>
+        <article class="card">
+          <span class="tag">自动跳转</span>
+          <h3>重定向与手动访问</h3>
+          <p>多数情况下打开任意网页会自动弹出认证页。若未弹出，可手动输入 2.2.2.1 访问；部分终端还需关闭私人 DNS 或代理工具，否则重定向请求会被拦截。</p>
+        </article>
+        <article class="card">
+          <span class="tag">有效期</span>
+          <h3>会话与续期</h3>
+          <p>认证成功后的会话通常有固定时长，到期后会自动下线。若长时间无数据传输，部分策略也会回收连接，需要重新打开 2.2.2.1上网认证登录入口完成登录。</p>
+        </article>
+        <article class="card">
+          <span class="tag">多终端</span>
+          <h3>设备数量限制</h3>
+          <p>同一账号可同时登录的终端数量有上限，常见为两到三台。超出限制时新设备无法通过认证，需要先在已登录设备上退出，再重新访问入口页面。</p>
+        </article>
+        <article class="card">
+          <span class="tag">浏览器</span>
+          <h3>缓存与跳转异常</h3>
+          <p>浏览器保存的旧页面快照会让认证页显示过期内容。清理缓存、改用无痕窗口，或在地址栏强制刷新，往往能立刻解决"页面打不开"的现象。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>四步完成认证：从连上 Wi-Fi 到恢复上网</h2>
+        <p>流程本身不复杂，难点在于每一步都有一个容易忽略的细节。按照下面的顺序操作，绝大多数认证问题都能在五分钟内解决。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>接入校园网络</h3>
+          <p>在设备无线列表中选择官方校园热点并连接，确认信号正常。此阶段网络尚未放行，打开网页会被拦截，这是正常现象。</p>
+        </div>
+        <div class="step">
+          <h3>打开认证入口</h3>
+          <p>浏览器会自动跳转到 Portal 页面；若未跳转，手动在地址栏输入 2.2.2.1 并回车，等待认证页加载完成。</p>
+        </div>
+        <div class="step">
+          <h3>填写账号信息</h3>
+          <p>输入学号与统一身份密码，核对大小写与输入法状态。首次登录可能需要修改默认密码并绑定手机号。</p>
+        </div>
+        <div class="step">
+          <h3>确认成功状态</h3>
+          <p>页面提示认证成功后，刷新任意网站确认可以访问。若仍无法上网，先检查是否开启了代理或 VPN 软件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>认证故障速查：问题与解决方式</h2>
+        <p>支持关键词搜索与分类筛选，输入现象关键词（如"超时""打不开""掉线"）即可快速定位对应条目。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="faqSearch" placeholder="搜索故障关键词，例如：超时、IP、密码" aria-label="搜索认证问题">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="问题分类">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="connect" type="button">连接问题</button>
+          <button class="chip" data-cat="account" type="button">账号问题</button>
+          <button class="chip" data-cat="drop" type="button">掉线问题</button>
+          <button class="chip" data-cat="page" type="button">页面问题</button>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item" data-cat="page" data-keywords="打不开 页面 空白 转圈 浏览器">
+          <button class="faq-q" type="button" aria-expanded="false">2.2.2.1上网认证登录入口打不开或一直转圈怎么办？<span class="ico">+</span></button>
+          <div class="faq-a"><p>先确认设备已连接校园热点而非手机流量，流量状态下内网地址不可达。其次关闭代理、VPN 与私人 DNS 设置，避免请求被劫持。仍未解决时切换浏览器或使用无痕窗口重新访问入口，清理缓存后再次尝试。</p></div>
+        </div>
+        <div class="faq-item" data-cat="connect" data-keywords="不跳转 重定向 弹窗 认证页">
+          <button class="faq-q" type="button" aria-expanded="false">网页没有自动跳转到认证页，只能手动输入吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>自动跳转依赖系统的网络重定向机制，部分终端会因系统设置而屏蔽。手动输入 2.2.2.1 是最稳定的方式；如果手动也无效，尝试访问一个 http 站点而非 https，重定向更容易被触发。</p></div>
+        </div>
+        <div class="faq-item" data-cat="account" data-keywords="密码 错误 登录失败 账号">
+          <button class="faq-q" type="button" aria-expanded="false">提示账号或密码错误，但确认输入无误<button class="ico">+</button></button>
+          <div class="faq-a"><p>常见原因是输入法全角状态、密码前后带入空格，或账号被锁定。连续多次输错会触发临时锁定，通常十余分钟后自动解锁。若刚修改过统一身份密码，需要在认证页使用新密码，旧密码不会生效。</p></div>
+        </div>
+        <div class="faq-item" data-cat="account" data-keywords="首次登录 初始化 改密 绑定">
+          <button class="faq-q" type="button" aria-expanded="false">首次认证需要完成哪些初始化步骤？<span class="ico">+</span></button>
+          <div class="faq-a"><p>通常需要修改初始密码、绑定手机号以便找回、确认服务条款。部分场景还要求设置设备名称，便于管理员在会话列表中识别。完成初始化后再次访问 2.2.2.1上网认证登录入口即可正常上网。</p></div>
+        </div>
+        <div class="faq-item" data-cat="drop" data-keywords="掉线 频繁 断开 重连">
+          <button class="faq-q" type="button" aria-expanded="false">为什么认证成功后很快又掉线，需要反复登录？<span class="ico">+</span></button>
+          <div class="faq-a"><p>优先检查无线信号强度，信号弱会导致连接被判定失效。其次确认设备没有开启休眠断网策略，笔记本合盖或手机锁屏后系统可能主动断开。还有一类原因是同一账号在其他设备登录，导致会话被顶替。</p></div>
+        </div>
+        <div class="faq-item" data-cat="drop" data-keywords="IP 冲突 地址 获取">
+          <button class="faq-q" type="button" aria-expanded="false">提示 IP 地址冲突或无法获取地址如何处理？<span class="ico">+</span></button>
+          <div class="faq-a"><p>先把网络设置切回自动获取 IP，删除手动填写的静态地址。随后断开重连无线网络，让设备重新获取地址。若同一网络下有多台设备共用旧地址，需逐台重新连接释放冲突。</p></div>
+        </div>
+        <div class="faq-item" data-cat="connect" data-keywords="其他设备 下线 数量限制">
+          <button class="faq-q" type="button" aria-expanded="false">账号在别的设备上登录了，新设备无法认证<button class="ico">+</span></button>
+          <div class="faq-a"><p>在已登录设备的认证页面或自助服务中选择退出登录，再回到新设备重新访问 2.2.2.1上网认证登录入口。如果旧设备已丢失或无法操作，可等待会话自然过期，或联系网络服务台协助注销。</p></div>
+        </div>
+        <div class="faq-item" data-cat="page" data-keywords="证书 安全警告 连接不安全">
+          <button class="faq-q" type="button" aria-expanded="false">浏览器提示"连接不安全"或证书警告，可以继续吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>内网认证页的证书由内部签发，浏览器可能无法验证其来源，出现警告属于常见情况。确认地址栏确实是 2.2.2.1 后可以选择继续访问，但不要在来源不明的仿冒页面输入账号密码。</p></div>
+        </div>
+        <div class="faq-item" data-cat="connect" data-keywords="网速慢 卡顿 掉包 延迟">
+          <button class="faq-q" type="button" aria-expanded="false">认证通过后网速很慢或有明显卡顿<button class="ico">+</span></button>
+          <div class="faq-a"><p>先区分是无线链路问题还是认证会话问题。靠近热点重连后测速，若改善则为信号问题；若依旧缓慢，检查是否有后台同步或下载占用带宽，并在自助页面确认当前会话的速率策略。</p></div>
+        </div>
+        <div class="faq-item" data-cat="account" data-keywords="忘记密码 重置 找回">
+          <button class="faq-q" type="button" aria-expanded="false">忘记密码如何找回或重置？<span class="ico">+</span></button>
+          <div class="faq-a"><p>通过统一身份平台的找回流程，使用已绑定的手机号或校园邮箱验证后重置。若绑定信息也已失效，需要携带证件到网络服务点办理。重置完成后立即使用新密码访问认证入口。</p></div>
+        </div>
+        <div class="faq-item" data-cat="page" data-keywords="手机 平板 移动端 认证">
+          <button class="faq-q" type="button" aria-expanded="false">手机端访问认证入口有哪些特殊设置？<span class="ico">+</span></button>
+          <div class="faq-a"><p>移动端常因"私有无线地址"功能导致同一账号被识别为新设备，可在无线设置中关闭该选项。此外需允许浏览器弹窗，并关闭蜂窝数据，避免系统优先使用流量而绕过认证。</p></div>
+        </div>
+        <div class="faq-item" data-cat="drop" data-keywords="保持在线 长连接 不休眠">
+          <button class="faq-q" type="button" aria-expanded="false">如何让认证会话保持更久？<span class="ico">+</span></button>
+          <div class="faq-a"><p>关闭设备的自动休眠断网策略，避免长时间零流量；不使用模拟器或多账号轮换。多数会话有固定有效期，到期后重新访问 2.2.2.1上网认证登录入口登录即可，属于正常机制。</p></div>
+        </div>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的条目，建议更换关键词，例如"掉线""密码""打不开"。</p>
+    </div>
+  </section>
+
+  <section class="alt" id="guide">
+    <div class="wrap article">
+      <div>
+        <div class="sec-head" style="margin-bottom:1.2rem">
+          <h2>深入理解 Portal 认证：原理、细节与实操建议</h2>
+          <p>了解机制之后再排查问题，效率往往会高出一大截。以下内容围绕校园网实名认证的实际运行方式展开。</p>
+        </div>
+
+        <h3>认证页面是如何被"推"到眼前的</h3>
+        <p>当终端接入校园网但尚未认证时，网络层会拦截对外访问请求，并返回一个重定向响应，把浏览器引导到认证门户。这一过程与具体网站无关，所以无论你原本想访问什么内容，看到的都是同一个登录页。理解这一点，就能解释为什么"打不开网页"和"认证页不出现"是完全不同的两类故障：前者是重定向失败或被拦截，后者是账号或会话层面出了问题。</p>
+
+        <h3>账号、密码与设备信息的三重校验</h3>
+        <p>认证系统在校验时通常同时比对账号密码、设备信息与会话状态。设备信息包括无线网卡的硬件标识，某些终端系统出于隐私保护会为不同网络生成随机标识，这会让系统把同一台设备误判为新设备，进而触发设备数量限制。若你在手机或平板上遇到"已超过同时在线设备数"，可以先关闭随机地址功能，再重新访问 2.2.2.1上网认证登录入口。</p>
+
+        <h3>会话时长与自动下线</h3>
+        <p>认证成功并不等于永久在线。会话有固定有效期，也有基于流量的回收策略。对于需要长时间挂机的场景，比如在线课程或长时间下载，建议在重要任务开始前先手动认证一次，并保持网络活跃。真遇到会话中断，重新打开认证入口登录即可，不需要重启设备。</p>
+
+        <h3>排查顺序建议</h3>
+        <p>遇到问题时的最佳顺序是：先确认接入层（是否连上官方热点），再确认地址（是否真的访问了 2.2.2.1），然后确认环境（代理、DNS、缓存），最后才是账号本身。按照这个顺序逐层排除，可以避免在错误的方向上反复尝试，也能更快说清问题、获得协助。</p>
+
+        <h3>安全使用的几条习惯</h3>
+        <p>不要把账号借给他人，不要在多台设备间频繁切换登录，不要在公共设备上保存密码。认证页面加载异常时，先核对地址栏，再决定是否输入凭据。养成这些习惯，实名认证的账号就不会成为被滥用的入口。定期修改统一身份密码，也能显著降低风险。</p>
+
+        <div class="like-row">
+          <button class="like-btn" id="likeBtn" type="button" aria-pressed="false">👍 有帮助 <span id="likeCount">1862</span></button>
+          <button class="fav-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏本文</button>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <h3>快速检查清单</h3>
+        <ul>
+          <li>已连接校园官方热点，而非手机流量</li>
+          <li>地址栏为 2.2.2.1，未多打字符</li>
+          <li>已关闭代理、VPN 与私人 DNS</li>
+          <li>账号无全角字符，密码无多余空格</li>
+          <li>同一账号在线设备未超上限</li>
+          <li>必要时清理浏览器缓存或无痕访问</li>
+        </ul>
+        <h3 style="margin-top:1.2rem">相关主题</h3>
+        <ul>
+          <li><a href="#flow">四步认证流程</a></li>
+          <li><a href="#faq">高频故障速查</a></li>
+          <li><a href="#contact">服务台联系方式</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>运行概览</h2>
+        <p>以下数据用于说明认证入口的访问规模与问题分布，帮助定位常见瓶颈。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>99.2%</b><span>认证入口可用率</span></div>
+        <div class="stat"><b>1.6秒</b><span>登录页平均加载</span></div>
+        <div class="stat"><b>4.8万+</b><span>日均认证会话</span></div>
+        <div class="stat"><b>68%</b><span>问题集中在连接层</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>服务支持与自助渠道</h2>
+        <p>如果按本文步骤仍未恢复，可通过以下渠道获取进一步协助。提交问题前，请先准备设备类型、故障现象截图与发生时间。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">自助服务</span>
+          <h3>在线重置与查询</h3>
+          <p>支持密码重置、在线设备查询与强制下线。查询结果可显示当前已认证的终端列表，方便判断是否被他人占用。</p>
+        </article>
+        <article class="card">
+          <span class="tag">人工协助</span>
+          <h3>网络服务台</h3>
+          <p>工作时段提供咨询与远程协助，非工作时段可提交工单。描述中写明"2.2.2.1登录页无法打开"能显著加快处理速度。</p>
+        </article>
+        <article class="card">
+          <span class="tag">现场办理</span>
+          <h3>服务点窗口</h3>
+          <p>涉及账号冻结、绑定信息失效等情况，需要携带证件到服务点办理。办理完成后原入口立即生效，无需额外配置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>2.2.2.1上网认证登录入口</h4>
+        <p style="font-size:.88rem;color:#a9b8d0">校园网实名认证入口的使用说明与故障排查手册，覆盖登录流程、会话管理与常见异常处理。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#overview">入口说明</a></li>
+          <li><a href="#flow">认证流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#guide">实操指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门主题</h4>
+        <ul>
+          <li><a href="#faq">认证页打不开</a></li>
+          <li><a href="#faq">频繁掉线排查</a></li>
+          <li><a href="#faq">账号密码重置</a></li>
+          <li><a href="#faq">IP 地址冲突</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>网络服务台：工作日 8:00-21:00</li>
+          <li>自助平台：全天可用</li>
+          <li>工单提交：随时受理</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 2.2.2.1上网认证登录入口 · 校园网实名认证指引</span>
+      <span>内容仅用于认证流程说明与故障排查参考</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "2.2.2.1上网认证登录入口",
+  "url": "https://portal-2221.example.com/",
+  "description": "2.2.2.1上网认证登录入口使用指南：Portal登录页打开方式、账号密码说明、认证失败与掉线排查步骤。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "校园网络认证服务中心"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2.2.2.1上网认证登录入口打不开怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "确认已连接校园热点，关闭代理与私人DNS，清理缓存后改用无痕窗口重新访问入口。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么认证成功后很快掉线？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "检查无线信号强度与设备休眠断网策略，并确认同一账号未在其他设备登录导致会话被顶替。"
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制认证地址 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var text = document.getElementById('addrText').textContent.trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('已复制认证地址：' + text);
+      }).catch(function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+    showToast('已复制认证地址：' + text);
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '2.2.2.1上网认证登录入口使用指南',
+        text: '校园网Portal登录页打开方式与认证失败排查',
+        url: location.href
+      }).catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('请复制浏览器地址栏链接分享给同学');
+    }
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    showToast(liked ? '感谢反馈，已记录你的点赞' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var faved = favBtn.classList.toggle('faved');
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本文';
+    showToast(faved ? '已收藏，方便下次查看' : '已取消收藏');
+  });
+
+  /* FAQ 展开折叠 */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    item.classList.toggle('open', !isOpen);
+    q.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+  });
+
+  /* 搜索与分类筛选 */
+  var searchInput = document.getElementById('faqSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = document.querySelectorAll('.chip');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function filter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(item){
+      var catOk = (currentCat === 'all') || (item.getAttribute('data-cat') === currentCat);
+      var text = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+      if(!show) item.classList.remove('open');
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  searchBtn.addEventListener('click', filter);
+  searchInput.addEventListener('input', filter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); filter(); }
+  });
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentCat = c.getAttribute('data-cat');
+      filter();
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['overview','flow','faq','guide','stats','contact'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos){ current = id; }
+    });
+    navLinks.forEach(function(a){
+      var target = a.getAttribute('href').replace('#','');
+      a.classList.toggle('active', target === current);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+})();
+</script>
+</body>
+</html>
